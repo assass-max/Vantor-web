@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vantor | Deriv Synthetic Terminal</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0b0e14;
+      color: #f8fafc;
+      padding: 16px;
+    }
+    .container { max-width: 520px; margin: 0 auto; }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0 20px;
+      border-bottom: 1px solid #1e293b;
+    }
+    .brand { font-size: 20px; font-weight: 800; letter-spacing: 0.5px; }
+    .brand span { color: #ff444f; }
+    .btn-login {
+      background: #ff444f;
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .card {
+      background: #131822;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 16px;
+    }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    select, input {
+      width: 100%;
+      background: #0b0e14;
+      color: #fff;
+      border: 1px solid #334155;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    .price-box {
+      text-align: center;
+      padding: 18px 0;
+    }
+    .quote { font-size: 32px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .last-digit { color: #ff444f; text-decoration: underline; }
+    .digits-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .digit-cell {
+      background: #0b0e14;
+      border: 1px solid #1e293b;
+      border-radius: 8px;
+      padding: 8px 4px;
+      text-align: center;
+      font-size: 12px;
+    }
+    .digit-cell strong { display: block; font-size: 15px; color: #38bdf8; }
+    .trade-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+    .btn-rise {
+      background: #10b981;
+      color: #052e16;
+      border: none;
+      padding: 14px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .btn-fall {
+      background: #ef4444;
+      color: #fff;
+      border: none;
+      padding: 14px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .log {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-top: 12px;
+      min-height: 20px;
+      word-break: break-word;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="brand">VANTOR<span>.</span></div>
+      <div id="accountBadge" style="font-size: 13px; color: #94a3b8;">Not Connected</div>
+      <a id="loginBtn" class="btn-login" href="#">Connect Deriv</a>
+    </div>
+
+    <div class="card">
+      <label style="font-size: 12px; color: #94a3b8;">Synthetic Index</label>
+      <select id="symbolSelect" style="margin-top: 6px;">
+        <option value="R_100">Volatility 100 Index</option>
+        <option value="R_75">Volatility 75 Index</option>
+        <option value="R_50">Volatility 50 Index</option>
+        <option value="R_25">Volatility 25 Index</option>
+        <option value="R_10">Volatility 10 Index</option>
+        <option value="1HZ100V">Volatility 100 (1s) Index</option>
+      </select>
+
+      <div class="price-box">
+        <div style="font-size: 12px; color: #94a3b8;">LIVE SPOT PRICE</div>
+        <div id="spotPrice" class="quote">Connecting...</div>
+      </div>
+
+      <div style="font-size: 12px; color: #94a3b8;">Last-Digit Distribution (Last 25 Ticks)</div>
+      <div id="digitsGrid" class="digits-grid"></div>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <div style="flex: 1;">
+          <label style="font-size: 12px; color: #94a3b8;">Stake (USD)</label>
+          <input id="stakeInput" type="number" value="1" min="0.35" step="0.1" style="margin-top: 4px;" />
+        </div>
+        <div style="flex: 1;">
+          <label style="font-size: 12px; color: #94a3b8;">Duration (Ticks)</label>
+          <input id="ticksInput" type="number" value="5" min="1" max="10" style="margin-top: 4px;" />
+        </div>
+      </div>
+
+      <div class="trade-btns">
+        <button class="btn-rise" onclick="placeTrade('CALL')">RISE ▲</button>
+        <button class="btn-fall" onclick="placeTrade('PUT')">FALL ▼</button>
+      </div>
+      <div id="status
